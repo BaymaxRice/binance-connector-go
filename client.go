@@ -14,7 +14,7 @@ import (
 	"os"
 	"time"
 
-	"github.com/binance/binance-connector-go/handlers"
+	"github.com/BaymaxRice/binance-connector-go/handlers"
 	"github.com/bitly/go-simplejson"
 )
 
