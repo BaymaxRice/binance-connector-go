@@ -1029,3 +1029,23 @@ func (s *walletTestSuite) TestWithdrawHistory() {
 	s.Equal(1, resp[0].WalletType)
 	s.Equal("jkl012", resp[0].TxKey)
 }
+
+func (s *walletTestSuite) TestEnableFastWithdrawSwitch() {
+	s.mockDo([]byte{}, nil)
+	defer s.assertDo()
+
+	res, err := s.client.NewEnableFastWithdrawSwitchService().Do(context.Background())
+
+	s.r().NoError(err)
+	s.NotNil(res)
+}
+
+func (s *walletTestSuite) TestDisableFastWithdrawSwitch() {
+	s.mockDo([]byte{}, nil)
+	defer s.assertDo()
+
+	res, err := s.client.NewDisableFastWithdrawSwitchService().Do(context.Background())
+
+	s.r().NoError(err)
+	s.NotNil(res)
+}

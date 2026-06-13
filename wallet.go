@@ -1,6 +1,7 @@
 package binance_connector
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"net/http"
@@ -213,9 +214,11 @@ func (s *DisableFastWithdrawSwitchService) Do(ctx context.Context) (res *Disable
 		return nil, err
 	}
 	res = new(DisableFastWithdrawSwitchResponse)
-	err = json.Unmarshal(data, res)
-	if err != nil {
-		return nil, err
+	if len(bytes.TrimSpace(data)) > 0 {
+		err = json.Unmarshal(data, res)
+		if err != nil {
+			return nil, err
+		}
 	}
 	return res, nil
 }
@@ -246,9 +249,11 @@ func (s *EnableFastWithdrawSwitchService) Do(ctx context.Context) (res *EnableFa
 		return nil, err
 	}
 	res = new(EnableFastWithdrawSwitchResponse)
-	err = json.Unmarshal(data, res)
-	if err != nil {
-		return nil, err
+	if len(bytes.TrimSpace(data)) > 0 {
+		err = json.Unmarshal(data, res)
+		if err != nil {
+			return nil, err
+		}
 	}
 	return res, nil
 }
